@@ -1,0 +1,664 @@
+1,1,1,1,3,What is the CPU?,It is the Central Processing Unit. The internal hardware component that is responsible for executing the instructions of programs.
+2,1,1,1,3,What is the ALU?,A component of the CPU which is responsible for performing arithmetic calculations and logical operations.
+3,1,1,1,3,Name 4 operations that the ALU is responsible for.,Adding; subtraction; multiplication and division. Logical bitwise operations e.g. AND; OR; NOT and XOR. Comparisons between values e.g. greater than; equal to. Shifting Binary Patterns.
+4,1,1,1,3,What is the Control Unit?,A component of the CPU that is incharge of organising the sequence in which program instructions are executed along with the decoding of instructions.
+5,1,1,1,3,What does it mean to decode an instruction?,To analyse the opcode and operand to determine what is needed by the CPU to execute them. 
+6,1,1,1,3,What may need to be identified by the Control Unit from decoding an instruction?,The type of instruction; the addressing mode of the instruction; the sequence of micro-operations; any additional data needs to be fetched.
+7,1,1,1,3,What 4 tasks is the control unit responsible for?,Using control signals to enable data to be read from or written to main memory. Decoding instructions. Organising the sequence of micro-operations that need to be performed. Using control signals to determine what operations are to be carried out by the ALU.
+8,1,1,1,3,What is the system clock?,A component of the CPU that synchronises the operations of the components of the CPU by generating regular electrical signals called clock pulses which oscillate between a low and high state (0 or 1).
+9,1,1,1,3,What is a clock cycle and a clock period?,A clock cycle refers to a complete oscillation of the clock signal. A clock period is the duration of one clock cycle.
+10,1,1,1,3,How is the clock speed (clock frequency) calculated?,1 divided by the clock period. 
+11,1,1,1,0,What is the clock speed measured in?,Hertz. Typically MegaHertz(MHz) or GigaHertz(GHz).
+12,1,1,1,3,What does the clock speed represent?,The number of clock cycles carried out per second.
+13,1,1,1,3,Why does the clock speed typically not represent the number of instructions executed per second?,Because one instruction typically takes many clock cycles.
+14,1,1,1,3,Describe why many clock cycles may take place for a single read from RAM.,Accessing RAM takes much longer than a clock cycle. Whilst RAM is being accessed the CPU has time to carry out many more clock cycles.
+15,1,1,1,3,What is a General Purpose Register?,A GPR is a register used to store the results of intermediate calculations.
+16,1,1,1,3,How do general purpose registers increase the efficiency of the CPU?,They are used to store results of intermediate calculations. This means their contents are likely to be accessed very shortly after a value is stored in them. This significantly decreases the wait time that would occur if these values were instead stored in RAM. 
+17,1,1,1,3,What does the Program Counter do?,The program counter stores the address of the next instruction to be executed.
+18,1,1,1,3,What does the Current Instruction Register do?,It stores the current instruction that is currently being executed.
+19,1,1,1,3,What does the Status Register do?,Stores information about the result of the previous operation executed by the ALU. Each bit of the SR acts as a flag. These bits could represent whether there has been an error or exception; or to enable and disable interrupts. 
+20,1,1,1,3,What is an error or exception?,This is when the result of a calculation requires further action or if there has been an overflow.
+21,1,1,1,3,What does the Memory Address Register do?,Temporarily holds the address of the memory location that the processor needs to access.
+22,1,1,1,3,What does the Memory Data Register do?,Temporarily holds the data or instructions that have just been read from memory.
+23,1,1,1,3,What must happen before a program is ready to be carried out?,It must be translated into machine code and stored in main memory.
+24,1,1,1,3,What are the stages of the Fetch stage in the FDE cycle?,1. The value of the PC is copied to the MAR where the address of the next instruction is placed onto the Address Bus. 2. The CU sends a memory read signal to RAM. 3. The value in the respective address is then placed on the Data Bus and transferred to the MDR. 4. During the fetch stage the value of the PC is incremented by one. 5. The value in the MDR is then copied to the CIR ready to be decoded.
+25,1,1,1,3,Why is the content of the MDR copied to the CIR before execution?,It allows data to be fetched from RAM without overwriting the current instruction being executed; potentially disrupting it.
+26,1,1,1,3,What happens in the Decoding stage of the FDE cycle?,The CU splits up the instruction in the CIR into opcode and operand to determine the needs of the instruction. It also checks if there is any additional data required from memory.
+27,1,1,1,3,What factors affect the performance of the CPU?,Clock speed; number of cores; cache size and levels of cache; word length.
+28,1,1,1,3,How does the clock speed affect the performance of the CPU?,The clock speed represents how many clock cycles happen per second. Each micro-operation (a small part of an instruction) can be carried out in one clock cycle. This means the faster the clock speed the more micro-operations that can be carried out per second which increases the speed in which the CPU can carry out instructions.
+29,1,1,1,3,How does the number of cores improve the performance of the CPU?,Each core can execute instructions independently. More cores means faster the rate of instruction execution. 
+30,1,1,1,3,What is a core?,A single processing unit within a CPU with its own registers and ALU. It is capable of executing instructions independently.
+31,1,1,1,3,What are the 3 main reasons why the number of cores is not directionally proportional to the rate of instruction execution.,1. The coordination of the cores requires processing power taking processing time away from other instructions. 2. Some tasks cannot be processed in parallel simply due to the nature of them. 3. The number of cores may not be the limiting factor. Since they share cache and the buses; adding more cores will only make the resources they share more scarce.
+32,1,1,1,3,How does the size of cache increase the performance of the CPU?,Cache is far closer to the CPUs registers than RAM. This means that when the CPU needs to access data - if it is in cache - it is able to be retrieved a lot faster than if in RAM. To utilise cache in the best way; the most frequently used and anticipated data or instructions are stored there. Increasing the size of cache allows for more data and instructions to be fetched from there.
+33,1,1,1,3,Why is the cache size not directionally proportional to the rate of instruction execution?,This is because when the size of cache increases; its access time also increases. Cache is sized in a way that finds a good balance between access speeds and size. 
+34,1,1,1,3,Why are multiple levels of cache used?,Having multiple levels of cache for increased cache capacity without affecting access speeds. This is because instead of increasing the size of lower level caches; other levels are added which can increase the capacity of cache without affecting the access speeds of the lower levels.
+35,1,1,1,3,What is L1 cache?,The lowest level cache. It has the smallest capacity but the closest proximity to the CPU (part of the circuitry of each core). This makes it the fastest to access.
+36,1,1,1,3,What is L2 cache?,The second smallest cache. Also located on each core. It is slightly slower than L1 cache.
+37,1,1,1,3,What is L3 cache?,It is larger but slower than L2 cache. It is typically on the processor or just outside it on the motherboard. It is shared by all cores.
+38,1,1,1,3,What is L4 cache?,Used in newer systems. It is slightly slower and slightly larger than L3 cache.
+39,1,1,1,3,How does pipelining increase the efficiency of the CPU?,The processing of instructions can be split up into many distinct stages that can all be carried out independently. For example fetching decoding and executing. This allows multiple stages to occur simultaneously. This means there is little wait time which increases the efficiency of the CPU.
+40,1,1,1,3,What does the word length of a computer system determine?,The size of the registers. The width of the data bus. The width of memory locations.
+41,1,1,1,3,How does the word length affect the performance of the CPU?,A greater word length means that more data can be received by the CPU at once. This means that larger processes or instructions can be executed in a few number of passes of the CPU.
+42,1,1,1,3,What does the width of the address bus determine?,The size of RAM. An address bus width of n allows for 2^n unique memory locations.
+43,1,1,1,3,How does an increased address bus width increase the performance of a computer system?,It means that there can be more RAM. This means that access to virtual memory and secondary storage is reduced which increases the efficiency of the computer system as secondary storage has a higher latency than RAM.
+44,1,1,1,3,What are the characteristics of the Von Neumann architecture?,A processor. A single memory unit. Connextions for input and output devices. Secondary storage. The same memory unit and buses are used for both data and instructions.
+45,1,1,1,3,What is the Harvard architecture?,There are two separate memories. One is for data and one is for instructions. There are two separate sets of buses for each memory.
+46,1,1,1,3,What is the main benefit of using Harvard architecture?,It allows data and instructions to be fetched from memory simultaneously. This can reduce wait times and increase opportunity for pipeline. 
+47,1,1,1,3,Why is Von Neumann Architecture used in general purpose computers?,It allows for a more flexible use of memory to suit the varying needs of a user. For example running programs that are not known in advance.
+48,1,1,1,3,Why is the Harvard architecture used in embedded systems?,All instructions are typically known in advance. The pipelining capabilities of the Harvard architecture allows for the fastest execution of instructions. Making these instructions read-only also prevents accidental or deliberate changes to them. This protects the system from hackers.
+49,1,1,2,3,What is an ISA?,An Instruction Set Architecture. It is a specification that defines the instruction set used by a processor. 
+50,1,1,2,3,What is meant by the term RISC?,Reduced Instruction Set Computer. A processor that carries out shorter; simpler instructions.
+51,1,1,2,3,What is meant by the term CISC?,Complex Instruction Set Computer. A processor that carries out longer; more complex instructions.
+52,1,1,2,3,How long should RISC instructions take to execute?,A single clock cycle.
+53,1,1,2,3,Compare RISC and CISC processors in terms of time efficiency.,RISC instructions can be pipelined very efficiently as each instruction has a fixed length. CISC instructions are more complicated to pipeline due to their varying lengths. Better pipelining reduces the duration of components being idle which allows RISC processors to be the most efficient.
+54,1,1,2,3,Compare RISC and CISC processors in terms of space efficiency.,Due to RISC instructions being shorter; programs tend to be made up of far more instructions meaning they use up far more space. CISC programs are shorter due to their complex instructions. This means that CISC processors allow less memory to be used up.
+55,1,1,2,3,Compare RISC and CISC processors in terms of power consumption.,RISC processors have less circuitry than CISC processors. This means that CISC processors consume more energy than RISC. 
+56,1,1,2,3,Where are RISC processors typically used?,Mobile devices due to their power efficiency.
+57,1,1,2,3,Where are CISC processors typically used?,Personal Computers. Due to the improved space efficiency; larger programs that are typically run on PCs will use up less memory with a CISC architecture.
+58,1,1,2,3,Compare RISC and CISC processors in terms of compilers.,RISC architectures have higher-level compilers. CISC architectures have lower-level compilers.
+59,1,1,2,3,Compare RISC and CISC processors in terms of circuitry.,RISC architectures have less circuitry as processing the instructions is far less complicated. CISC architectures have more circuitry as processing the instructions requires more steps. 
+60,1,1,2,3,What is the purpose of a GPU?,A GPU is in charge of processing the graphics of graphic intensive applications to free up the main processors to handle other tasks.
+61,1,1,2,3,What is a graphics card?,A graphics card is a component that contains its own RAM and a GPU. 
+62,1,1,2,3,Why are GPUs suitable for 3D graphics and intensive mathematical operations?,They have 100s or 1000s of cores as they are designed for parallel processing. This makes them extremely powerful for executing processes that can be effectively processed in parallel such as graphics rendering.
+63,1,1,2,3,Where are GPUs frequently used?,Graphics rendering; cryptocurrency mining; machine learning algorithms. 
+64,1,1,2,3,What makes a process suitable to be processed in parallel?,If the process can be split up into many operations that can be executed independent of one another.
+65,1,1,3,3,Filler Question 11301,Filler Answer 11301
+66,1,1,3,3,Filler Question 11302,Filler Answer 11302
+67,1,1,3,3,Filler Question 11303,Filler Answer 11303
+68,1,1,3,3,Filler Question 11304,Filler Answer 11304
+69,1,1,3,3,Filler Question 11305,Filler Answer 11305
+70,1,1,3,3,Filler Question 11306,Filler Answer 11306
+71,1,1,3,3,Filler Question 11307,Filler Answer 11307
+72,1,1,3,3,Filler Question 11308,Filler Answer 11308
+73,1,1,3,3,Filler Question 11309,Filler Answer 11309
+74,1,1,3,3,Filler Question 11310,Filler Answer 11310
+75,1,1,3,3,Filler Question 11311,Filler Answer 11311
+76,1,1,3,3,Filler Question 11312,Filler Answer 11312
+77,1,1,3,3,Filler Question 11313,Filler Answer 11313
+78,1,1,3,3,Filler Question 11314,Filler Answer 11314
+79,1,1,3,3,Filler Question 11315,Filler Answer 11315
+80,1,2,1,3,What is the purpose of the operating system?,To provide an abstraction of hardware resources for applications to be able to read and request them. To manage the hardware resources.
+81,1,2,1,3,What are the 4 hardware resources that the operating system manages?,CPU processes. RAM memory space. Secondary storage files and directories. Input and output device drivers and controllers.
+82,1,2,1,3,Name 3 ways the operating system manages the CPUs processes.,Scheduling processes. Marking processes as read; running or blocked. Storing process information in a process table.
+83,1,2,1,3,What is a process table?,An array of data structures storing information about the processes in RAM; including the program counter; the state of the process and the process ID.
+84,1,2,1,3,What is a scheduling algorithm?,Decides which algorithms need to be called at what times and for how long.
+85,1,2,1,3,What is a non-preemptive scheduling algorithm?,When each process is run until either blocked or terminated.
+86,1,2,1,3,What is a preemptive scheduling algorithm? ,When the scheduler actively stops the processing of a particular process; meaning it has to wait until it gets its next time-slice.
+87,1,2,1,3,How do different environments affect what scheduling algorithms are used?,Batch processing environments use a non-preemptive algorithm. Interactive environments use a preemptive algorithm. Real time environments use a non-preemptive algorithm. 
+88,1,2,1,3,What makes a scheduling algorithm good?,Fairness e.g. equal processor time; factoring in priority. Policy - some processes need to be processed immediately such as safety control processes. Balance - making sure the CPU keeps running. 
+89,1,2,1,3,What is the First-Come First-Served algorithm?,A non preemptive scheduling algorithm where processes are run in the order in which their request to be run is received. The order is maintained with a queue data structure.
+90,1,2,1,3,What are the advantages of the First-Come First-Served algorithm?,Simple to implement. It can be fair.
+91,1,2,1,3,What are the disadvantages of the First-Come First-Served algorithm?,Short processes at the back of the queue may have to wait a long time to be seen to.
+92,1,2,1,3,What is the shortest job first algorithm? ,A non preemptive scheduling algorithm; where processes are processed in order of their duration to be completed.
+93,1,2,1,3,What are the advantages of the shortest job first algorithm?,The wait time for a process to be complete is shorter; meaning more processes get complete.
+94,1,2,1,3,What are the disadvantages of the shortest job first algorithm?,The run time needs to be known in advance which could be hard or infeasible to calculate.
+95,1,2,1,3,What is the shortest time remaining algorithm?,A preemptive scheduling algorithm where the process with the shortest time remaining is processed. If a new shorter process becomes ready; that process will be prioritised.
+96,1,2,1,3,What are the advantages of the shortest time remaining algorithms?,If a new shorter process becomes ready; it will be processed straight away.
+97,1,2,1,3,What is a disadvantage of the shortest time remaining algorithm?,"If new short processes keep coming in, longer processes will be stuck at the back of the queue and will have to wait a long time to be seen to. This is called processor starvation."
+98,1,2,1,3,What is the round robin scheduling algorithm?,A preemptive scheduling algorithm that gives every process an equal time slice and cycles through each process. 
+99,1,2,1,3,What are the advantages of the round robin scheduling algorithm?,It is easy to implement and every process is guaranteed to get processor time.
+100,1,2,1,3,What are the disadvantages of the round robin scheduling algorithm?,When the time slices are too short; the number of process switches can decrease the inefficiency of processing. When the slices are too long the response time to spontaneous requests may be slow.
+101,1,2,1,3,What is Multilevel feedback queue scheduling?,When there are multiple queues; ranked by priority. When a process uses up a time slice it moves down to a low priority queue. When a processor goes too long without being seen to; it moves up the priority queue ladder. The nature of each process determines their initial queue when they are first created.
+102,1,2,1,3,What are the advantages of the multilevel feedback queue? ,Minimises the switching between processes. Very fair as the priority of each process changes over time allowing each process to be seen to.
+103,1,2,1,3,What are the disadvantages of the multilevel feedback queue?,Most complex algorithm.
+104,1,2,1,3,What are the 3 memory management operations performed by the operating system?,Tracking the status of memory allocation(allocated or free). Determining storage requirements for a process. Swapping processes between physical memory and virtual memory.
+105,1,2,1,3,What is the need for paging/segmentation ? ,The creation of larger logical address spaces allows for memory to be stored non contiguous with each page pointing to the next. This allows more flexible use of the physical address space as pages can be stored wherever. 
+106,1,2,1,3,How are pages and segments kept track of?,Information about pages and segments are stored in page and segment tables.
+107,1,2,1,3,What is paging?,When the physical address space is divided into equal sized logical memory addresses; made up of many physical addresses. 
+108,1,2,1,3,What is segmentation?,When the physical address space is divided into variable sized logical memory addresses. The size of these address spaces fit the varying memory requirements of each process.
+109,1,2,1,3,Why is paging more popular than segmentation?,Paging is easier to implement. When a page frame is made free another page is guaranteed to fit there. Whereas a larger segment will not be able to make use of free memory addresses that are smaller than the segment accessing it which will end up wasting space.
+110,1,2,1,3,What is an interrupt?,A signal is sent to the processor to request immediate attention to run a specific process.
+111,1,2,1,3,When may an interrupt be used?,When a user presses a key. When a user presses a mouse button.When a hardware failure has occurred and needs to be addressed.
+112,1,2,1,3,What is an ISR?,An interrupt service routine. A program that associates with a specific interrupt. Typically programmed into the operating system or provided by device drivers.
+113,1,2,1,3,When an interrupt is received; what are the steps to handle it?,"1. The processor finishes the FDE cycle.2. The current register values are pushed onto a stack in memory.3. The origin of the interrupt is identified.4. A flag is set to signal that no other interrupts of lower priority can run.5. The PCs value is changed to the location of the associated ISR.6. The ISR is executed.7. The contents of the stack are popped off the stack into the processor.8. The flag is unset, allowing for other interrupts to be looked at.9. The FDE cycle continues."
+114,1,2,1,3,What is a distributed operating system?,An operating system designed to run across many computers in a networking; allowing them to share processing power.
+115,1,2,1,3,What is an embedded operating system?,An operating system that is designed for one specific device. They are designed to be reliable and be efficient with resources which also reduces their flexibility.
+116,1,2,1,3,What is a multitasking operating system?,An operating system that can carry out processes to appear seemingly at the same time (concurrent processing).
+117,1,2,1,3,What is a multi-user operating system?,An operating system that allows multiple users to access the same system by managing the sharing of the resources.
+118,1,2,1,3,What is a real-time operating system?,An operating system designed to provide a certain output within a guaranteed time frame which is often as quick as possible. This reduces the flexibility of what they can do.
+119,1,2,1,3,Name 3 examples of where a distributed operating system could be used.,Crypto-currency mining; machine learning algorithms; checking for prime numbers. 
+120,1,2,1,3,Name 3 examples of an embedded operating system.,Air-fryer; network router; washing machine. 
+121,1,2,1,3,In what situation may someone want to use a multitasking operating system?,When someone wants to run multiple programs at once.
+122,1,2,1,3,When may a multi-user operating system be used?,In a client-server model network. This is because a single server will be responsible for the users processing which will need to be shared.
+123,1,2,1,3,Name 3 examples of where a real-time operating system would be used.,Plane autopilot systems; pace makers; nuclear power stations. 
+124,1,2,1,3,What situation may a distributed operating system need to be used.,When a single processor does not have sufficient power to carry out a task; a distributed operating system can be used to allow the program to run across many processors.
+125,1,2,1,3,What 2 things does the BIOS do?,Initialises and tests the hardware in a computer (POST). Loads the bootloader program from secondary storage.
+126,1,2,1,3,What is the POST?,Stands for the Power-On Self-Test and is responsible for the initialisation and the testing of hardware.
+127,1,2,1,3,What is the bootloader program?,The program responsible for loading or initialising the operating system.
+128,1,2,1,3,Where is the BIOS stored?,It used to be stored on a ROM chip. Now it is stored in a flash memory system.
+129,1,2,1,3,What are the configurable settings of a computer and where are they stored?,They are the settings that the user can customise meaning they need to be stored in a storage device that can be written to. This storage device is called the CMOS (complementary metal-oxide-semiconductor).
+130,1,2,1,3,What is a device driver and its purpose?,Software specific to a hardware device which is responsible for controlling the operations of a hardware device; whilst also being able to communicate with the operating system providing an interface for software and hardware.
+131,1,2,1,3,How are device drivers installed?,The operating system installs it from the internet or with pre existing routines.
+132,1,2,1,3,What is a generic device driver and when is it used?,More general device driver software that is installed in the case of a specific device driver being unable to be installed.
+133,1,2,1,3,In what two ways can a generic device driver be less suited to the actual device?,It may have missing features. It may be less efficient.
+134,1,2,1,3,What is a virtual machine?,A software designed to emulate a computer system that runs on a physical computer permitting the execution of programs as if they were running on the physical machine.
+135,1,2,1,3,Describe how a virtual machine could be used to run alternative operating systems?,A virtual machine could be used to replicate the environment required for a specific operating system to run; allowing it to run even when the physical computer system would not normally support it.
+136,1,2,1,3,Describe how a virtual machine could be used to create a test system?,A virtual machine is a self-contained software process in isolation from the host system. This allows it to run potentially dangerous software as the VM is unable to access the hardware directly.
+137,1,2,1,3,Name 5 uses of virtual machines.,Running alternative operating systems. Supporting incompatible software. Creating a risk free test system. Running multiple servers. Executing intermediate code.
+138,1,2,1,3,How is a virtual machine used to run intermediate code?,"At run time, the high level code is translated to intermediate code. Then that code is passed to a virtual machine which runs it line by line. As the code is relatively close to compiled code; it is able to run Just In Time."
+139,1,2,1,3,Why is it a benefit to run intermediate code rather than compiled code or interpreting high level code?,Compiled code is not portable as it is machine specific. Interpreted code is portable but has relatively slow execution. Intermediate code is both portable and fast to run.
+140,1,2,2,3,What is application software?,A program that an end-user interacts with.
+141,1,2,2,3,What is general purpose software?,Software that can be used for a variety of tasks.
+142,1,2,2,3,What is bespoke software?,Software that is made to meet the specific requirements of users. This means they only perform one task with the intention but do it better with more functionality than any general purpose softwares.
+143,1,2,2,3,Why are bespoke softwares more expensive than software?,Few users will want to buy it meaning that to make it profitable they will need to sell it for more money.
+144,1,2,2,3,Name 3 types of system software?,Utilities; Operating systems; Translators. 
+145,1,2,2,3,Name 5 general purpose application softwares.,Word processor; spreadsheet software; presentation software; video games; video editing; image manipulation; DBMS; email software.
+146,1,2,2,3,Name 6 utility softwares?,Compression software; defragmentation software; anti-malware; backup software; file repair; file managers.
+147,1,2,2,3,What is utility software?,A system software that is responsible for ensuring the operating system is safe and running as efficiently as possible. 
+148,1,2,2,3,What is the purpose of compression software?,Saves space on secondary storage devices; reduces transmission speeds when sending across a network; email systems may have a size limit.
+149,1,2,2,3,Why is disk defragmentation needed?,After repeated storing and deleting of files causes data to become fragmented. When multiple parts of a single file are located in different areas of the hard disk; accessing the file entirely takes much longer than if the file was stored contiguously as the read-write head has less distance to move. 
+150,1,2,2,3,What does it mean for a disk to be fragmented?,When parts of a single file are scattered across the hard disk in different physical locations.
+151,1,2,2,3,What are the steps to carry out disk defragmentation?,Moving the files to a temporary space on the disk called the scratch space. Then collecting related data and moving each file back ensures sequential storage.
+152,1,2,2,3,Why does defragmentation not need to occur on solid state drives?,Solid state drives access fragmented data just as fast as sequentially stored data. This is because data can be accessed randomly which means the physical location on the drive does not matter.
+153,1,2,2,3,What tasks does anti-malware software carry out?,Continually monitors files being accessed by the operating systems to detect signs of malware. To detect viruses; the software will use a dictionary of known viruses. If a virus is found; that file is quarantined to prevent further damage.
+154,1,2,2,3,What is the need for backup software?,There are many ways in which data can be lost; such as power loss or accidental deletion. Regularly backing up files will mean that they can be retrieved again in the event of data loss.
+155,1,2,2,3,What does backup software do?,Automatically backs up data on a system in regular intervals. This can include incremental and full backups.
+156,1,2,2,3,What is a full backup?,When all the data or important data on a system is backed up at once.
+157,1,2,2,3,What is an incremental backup?,When only files that have been changed since the last time they were backed up are backed up.
+158,1,2,2,3,Name 3 types of disk utilities (other than defragmentation) and what do they do?,Disk checker - checks for corrupted files and fixes them; disk formatting - preparing the disk so that it can be used to store files; disk partitioning - splitting a physical drive into logical drives.
+159,1,2,2,3,Why may disk partitioning be used?,Dual booting (having multiple operating systems); creating a recovery partition.
+160,1,2,2,3,Name two ways in which a file can become damaged?,A bug in the software that wrote data to the file; malware attacks.
+161,1,2,2,3,What is a file manager?,A utility software that allows a user to easily complete tasks on their files and folders such as; deleting; moving; opening; copying; renaming; creating by providing a graphical user interface and abstraction of files to the user.
+162,1,2,2,3,What is open source software?,Software where the source code is available to users allowing them to modify and redistribute the software. 
+163,1,2,2,3,What is closed source software?,Software where the source code is not available to the user. Only the compiled executable code is provided. Modifying and redistribution is not permitted which is enforced by licensing agreements between the developer and end-user.
+164,1,2,2,3,What are the benefits of open source software?,The code is free; can be edited to meet specific user requirements; there can be an active community for support with the software.
+165,1,2,2,3,What are the drawbacks of open source software?,Lack of official support such as customer service; may be slower updates and fewer features as development is not professional; there may be more bugs that have yet to be fixed by the community.
+166,1,2,2,3,What are the benefits of closed source software?,Professional technical support; better maintained; improved security; more frequent updates.
+167,1,2,2,3,What are the drawbacks of closed source software?,Cannot be modified or redistributed; can be expensive.
+168,1,2,2,3,What are the 4 stages of compilation?,Lexical analysis; syntax analysis; code generation; code optimisation.
+169,1,2,2,3,What happens in the Lexical Analysis stage of compilation?,All non-program elements such as comments and white spaces are removed. The lexemes of the program are tokenized( converted into tokens) when the lexical analyser matches each lexeme with a token type. Tokens are stored in a table with information such as the type of token they are. A symbol table is also produced which is a table with information about each identifier.
+170,1,2,2,3,What happens in the Syntax Analysis stage of compilation?,The compiler checks that the tokens are in the correct order and follow the rules of the programming language. An abstract syntax tree is also created.
+171,1,2,2,3,What happens in the Code Generation stage of compilation?,The compiler converts the abstract syntax tree into executable code. This code is represented as binary in a separate file.
+172,1,2,2,3,What distinguishes compilation from interpretation during the code generation stage of compilation?,"Interpreters do not create a whole separate file, whereas compilers do."
+173,1,2,2,3,What happens in the Code Optimisation stage of compilation?,The optimiser identifies redundant or repeated code. It then removes and rearranges code where necessary. 
+174,1,2,2,3,Name 4 possible token types that could be assigned during lexical analysis?,Keywords - Language specific words; Identifiers - Names used to identify variables and functions; Literals - fixed values; Operators - symbols that represent operations performed on values.
+175,1,2,2,3,What is a library?,Prewritten and possibly precompiled programs that can be used by other programmers.
+176,1,2,2,3,What are the benefits of using programming libraries?,Code reusability makes programming simpler and faster. Libraries can be reliable and optimised making them more efficient than what a programmer could do themselves; especially since libraries can be in alternative languages.
+177,1,2,2,3,What is a Linker?,The software that is responsible for resolving the cross references between all program files; creating one single executable file.
+178,1,2,2,3,What tasks does a Loader carry out?,It loads the executable file into RAM and also carries out other tasks to prepare a program for execution.
+179,1,2,2,3,What is the difference between a compiler and interpreter?,A compiler translates the entire program into machine code at once before running whereas an interpreter translates the source code line by line.
+180,1,2,2,3,What are the advantages of interpreted languages?,It is faster to test the program as the entire program does not have to be translated before finding the error. It also allows the program to be run on many architectures as interpreted languages can be executed by any machine with the correct interpreter installed.
+181,1,2,2,3,What are the disadvantages of interpreted languages?,The program runs more slowly than compiled code as it must be translated during run time. The user must also have the interpreter installed to run the program.
+182,1,2,2,3,What are the advantages of compiled languages?,Once the program is compiled the program runs much faster than interpreted code. Compiled code cannot be reverse engineered to the source code making it more secure. The user does not need the translator to run the code.
+183,1,2,2,3,What are the disadvantages of compiled languages?,Testing code takes longer as the entire code has to be translated before any errors can be reported.
+184,1,2,2,3,What is an assembler?,A translator that converts assembly code into machine executable code. 
+185,1,2,2,3,What is meant by assembly code having a one-to-one relationship with machine code.,Each single assembly language instruction can be represented by one machine code instruction.
+186,1,2,3,3,What is the waterfall methodology?,A software development method that involves moving through each stage (analysis; design; development; implementation; testing) sequentially; not moving on to the next stage until the previous one is complete.
+187,1,2,3,3,What are the advantages of the waterfall cycle?,Simple; thorough initial documentation.
+188,1,2,3,3,What are the disadvantages of the waterfall cycle?,Does not include integrated user feedback and testing. Not flexible to the changing user requirements.
+189,1,2,3,3,What is the RAD methodology?,The Rapid Application Development methodology has emphasis on producing successive prototypes. This then allows the user feedback throughout the development so that the new requirements can constantly be added and changed. 
+190,1,2,3,3,What are the advantages of the RAD methodology?,Flexible to the changing user requirements. High level of user involvement.
+191,1,2,3,3,What are the disadvantages of the RAD methodology?,Scope creep - the scope will continuously increase and become too large and unmanageable. 
+192,1,2,3,3,What is the Spiral software development methodology?,A framework that adopts other methodologies but instead has a focus on risk management. After each iteration; risks are identified and managed before moving onto the next.
+193,1,2,3,3,What are the advantages of the Spiral methodology?,Ensures that heavy costs are paid due to mistakes as the risk management would have mitigated this.
+194,1,2,3,3,What are the disadvantages of the Spiral methodology?,Requires a specialist in risk management.
+195,1,2,3,3,What is the agile methodology?,A Software development methodology that emphasises the creation of prototypes. These prototypes should be complete within 1-4 weeks. Each prototype should focus on a specific aspect of the program.
+196,1,2,3,3,What are the advantages of the agile methodology?,Includes heavy user involvement which leads to high user satisfaction. Iterations are completed fast meaning that changing requirements can be identified very quickly.
+197,1,2,3,3,What are the disadvantages of the agile methodology?,Scope creep - when user requirements keep building up; increasing the duration of the development by too much. Unpredictable - it is difficult to predict when the product will be finished.
+198,1,2,3,3,What is the Extreme Programming methodology?,An agile methodology that emphasises code quality. This can be done using techniques such as paired programming and refactoring.
+199,1,2,3,3,What are the advantages of Extreme Programming?,Very high code quality. Fewer bugs. 
+200,1,2,3,3,What are the disadvantages of Extreme Programming?,Emphasis on code quality may reduce the time to complete the code.
+201,1,2,3,3,What is code refactoring?,The processes of looking back and optimising old code.
+202,1,2,3,3,What is paired programming?,The process programming with a pair. This allows the code to constantly be peer reviewed.
+203,1,2,4,3,What was the first high-level general purpose language?,FORTRAN
+204,1,2,4,3,Name 2 reasons why high-level languages are necessary? ,Code is easier to write and read. Code is portable across platforms.
+205,1,2,4,3,Why are high-level languages used?,Code is easier to understand and shorter to write. This allows for the writing of more complicated programs. Code is also portable which allows the same program to be used across systems with different architecture.
+206,1,2,4,3,What are the characteristics of high-level languages?,Syntax is easy for humans to understand as command words are similar to human languages. A single line of code can accomplish many tasks. The code has to be translated to source code before it can be executed.
+207,1,2,4,3,What are the 3 advantages of high-level languages?,Programs are much easier to write. The code is portable. They come with libraries and functions.
+208,1,2,4,3,Name 3 examples of high level languages?,Python; Java; C#
+209,1,2,4,3,What is an imperative language?,It is a language that uses instructions that explicitly instruct the computer system what to do. Combinations of these instructions are used to complete a task.
+210,1,2,4,3,What is a declarative language?,It is a programming language that uses commands that state what should be done rather than how it should be done. They are domain specific and can be referred to as domain specific languages (DSL).
+211,1,2,4,3,Why are declarative languages domain specific?,Because their commands state what should be done by the computer; they have a limited domain. If they were general purpose; there would have to be countless command words defining each possible task that could be carried out.
+212,1,2,4,3,Name 3 examples of imperative languages?,Python; Java; C#
+213,1,2,4,3,Name 3 examples of declarative languages?,SQL; HTML; JSON
+214,1,2,4,3,What are the 4 principles of the Object-Oriented Programming paradigm?,Encapsulations; Abstraction; Inheritance; Polymorphism.
+215,1,2,4,3,What is a procedural language?,It is a type of imperative language that allows the programmer to write subroutines.  
+216,1,2,4,3,What is assembly language?,Assembly language is a low level language designed for humans to understand and to have direct interference with a computers hardware. Assembly code and compiled code have almost a one-to-one relationship.
+217,1,2,4,3,What are the mnemonic codes for branching in the Little Man Computer instruction set?,BRA; BRZ; BRP
+218,1,2,4,3,What are the mnemonic codes for inputting and outputting in the Little Man Computer instruction set?,INP; OUT
+219,1,2,4,3,What are the mnemonic codes for adding and subtracting in the Little Man Computer instruction set?,ADD; SUB
+220,1,2,4,3,What are the mnemonic codes for loading and storing in the Little Man Computer instruction set?,LDA; STA or STO
+221,1,2,4,3,What does DAT do in the Little Man Computer instruction set?,It allows the programmer to create a named memory location to be called to. This is typically used to store data that will need to be accessed by the program.
+222,1,2,4,3,Using the Little Man Computer instruction set; how would you mimic the high-level language command IF variable > 10?,LDA var; SUB ten; BRP (code that comes after if statement). Note that the value of 10 will need to be stored in the memory location with label name ten.
+223,1,2,4,3,What are the 5 addressing modes?,Immediate; direct; indirect; indexed; relative
+224,1,2,4,3,What is immediate addressing?,The operand specifies a value to be used in the operation.
+225,1,2,4,3,What is direct addressing?,The operand specifies an address which stores the value to be used in the operation.
+226,1,2,4,3,What is indirect addressing?,The operand specifies an address which stores another address which stores the value to be used in the operation.
+227,1,2,4,3,What is indexed addressing?,The operand specifies an address where an index from the index register will be added to this address. This result will be the address of the value that is used for the operation. 
+228,1,2,4,3,What is relative addressing?,"The operand specifies an address that will be added to the address of the current instruction, essentially branching to an address by an amount specified in the operand."
+229,1,2,4,3,What is an assembly code mnemonic?,A code designed for humans to understand that has a direct binary equivalent.
+230,1,2,4,3,What is a low level language?,They use instruction sets of the processor which are set by the processor manufacturer. 
+231,1,2,4,3,What are the characteristics of low level languages?,1:1 relationship with machine code; non-portable; allows for individual control of the components of the processor; executes faster and requires less memory than high-level code.
+232,1,2,4,3,What is the opcode of an instruction?,The operation that needs to be carried out by the processor.
+233,1,2,4,3,What is the operand of an instruction?,The value or set of values that is relevant to the opcode. What meaning of the operand depends on the nature of the opcode.
+234,1,2,4,3,What are the advantages of low level languages?,Programs can be optimised due to the direct control over hardware; low level languages can be power and resource efficient for; use less memory and execute faster. 
+235,1,2,4,3,Name two uses of low level languages.,Embedded systems and device drivers.
+236,1,2,4,3,Why may an embedded system use a low level language?,Low level languages allow tasks to be optimised which can reduce power consumption and increase efficiency of execution.
+237,1,2,4,3,Why may a device driver use a low level language?,Low level languages allow for specific control of how hardware is used which is required for a device driver.
+238,1,2,4,3,What are the disadvantages of low level languages?,It is more difficult to write programs compared to high level languages; they are not portable.
+239,1,2,4,3,When would the relative addressing mode be used?,When branching to a nearby instruction.
+240,1,2,4,3,When would the indexed addressing mode be used?,When accessing an item from a data structure using a specified index.
+241,1,2,4,3,When would the immediate addressing mode be used?,Initialising variables; initialising registers; performing calculations with constants.
+242,1,2,4,3,When would the direct addressing mode be used?,When the address of the memory location that needs to be accessed is known.
+243,1,2,4,3,When would the indirect addressing mode be used?,Indirect addressing allows for more flexible use of memory as the address of the operand can be determined at run time. It could be used in accessing linked-lists or arrays.
+244,1,2,4,3,Define the OOP paradigm.,A method of program that revolves around the use of objects which are instances of classes. 
+245,1,2,4,3,What are the 3 advantages of OOP?,Modularity makes code easier to manage and maintain; reusability reduces redundant code; encapsulation allows; encapsulation reduces the risk of an objects state being altered unintentionally which ensures the objects integrity; abstraction makes code simpler to understand.
+246,1,2,4,3,What is the constructor method in OOP?,The method that is carried out when an object is instantiated. This method sets initial values for the attributes of the object.
+247,1,2,4,3,What 2 things occur during instantiation?,The object is added to a reference table so that it can be accessed; the constructor method is called.
+248,1,2,4,3,What is an attribute of an object?,A variable that holds data associated with an object. Attributes define the characteristics of an object and are defined in the objects class definition. Attributes can only be accessed using its methods.
+249,1,2,4,3,What is a method of an object? ,A method of an object is a function that is defined in a class that operates on the attributes of an object.They allow objects to carry out actions and interact with other objects.
+250,1,2,4,3,What is a class definition? ,A class definition is a blueprint that defines the behaviour of an object. A class definition is made up of methods; including a constructor method which initialises an object's attributes.
+251,1,2,4,3,What is an object reference table?,An array of information about each object. Most importantly storing the memory location of the object so that the program can access it.
+252,1,2,4,3,What is encapsulation in terms of OOP?,The concept that an objects attributes can only be accessed (retrieved or modified) by using the objects methods. 
+253,1,2,4,3,What are setter and getter methods?,These are methods that have the primary purpose of setting the value of an attribute or returning the value of an attribute. This allows attributes to be accessed using the objects methods.
+254,1,2,4,3,What are the 3 access modifiers of a class?,Public; Private; Protected
+255,1,2,4,3,What is the public access modifier?,The access modifier that allows methods or attributes to be accessed from outside the object. This is typically only used on methods.
+256,1,2,4,3,What is the private access modifier?,The access modifier that allows methods or attributes to not be able to be accessed from outside the objects class definition. This is typically used on some methods but all attributes to ensure encapsulation.
+257,1,2,4,3,What is the protected access modifier?,The access modifier that allows methods or attributes to be accessed by any of its child classes.
+258,1,2,4,3,What is polymorphism in terms of OOP?,The idea that a class can take on many forms. In other words; its methods can have different behaviours depending on the object that is used to call them or how they are called. This allows for greater flexibility and reusability of code.
+259,1,2,4,3,Name two ways in which polymorphism can be implemented.,Method overriding; method overloading.
+260,1,2,4,3,What is another term for a base class?,Parent Class
+261,1,2,4,3,What is another form of a subclass?,Child Class
+262,1,2,4,3,What is method overriding?,This is when a method inherited from a parent class is overridden by defining a new method with the same name in the child class definition. This is used to provide more functionality specific to the child class.
+263,1,2,4,3,What is method overloading?,This is when multiple methods of the same name are defined in a class definition. The way these methods are differentiated is with the number of or the data type of their parameters. This allows many implementations of the same method to allow a method to express different behaviours based on the context in which the method is being called.
+264,1,2,4,3,What is inheritance in terms of OOP,This is when a child class is able to acquire the methods and attributes of another class (parent class). More methods can be added to the child class to extend its functionality.
+265,1,2,4,3,What are the advantages of using inheritance?,It reduces repeated code.
+266,1,2,4,3,What potential consequences are there of using inheritance?,Extending the functionality of parent classes may cause unwanted changes to child classes.
+267,1,2,4,3,What is the purpose of encapsulation?,It ensures modularity due to the bundling of methods and attributes. It prevents external interference with attributes which protects data integrity.
+268,1,2,4,3,What is data hiding?,Data hiding is a technique used to restrict the access of attributes by making them private through access modifiers. 
+269,1,2,4,3,What is the purpose of data hiding?,Protects the internal state of an object from external actions. This maintains an objects integrity and stops a user from intentionally or unintentionally interfering with an objects attributes. 
+270,1,2,4,3,What is abstraction in terms of OOP?,The hiding of unnecessary details about a class definition. The developer using the class only needs to know what the class does and not how it does it. This allows for code to be simpler to understand and therefore be more scalable.
+271,1,3,1,3,What are the main considerations when using Run-Length Encoding?,Considerations when using RLE include the data being highly repetitive for effective compression and that it may increase file size for non-repetitive data.
+272,1,3,1,3,How do dictionary-based methods compress text data?,Dictionary-based methods compress text by replacing frequently occurring strings or patterns with shorter codes or references to a dictionary thus reducing data size.
+273,1,3,1,3,When are dictionary-based methods most effective for data compression?,Dictionary-based methods are most effective when the data contains repeating patterns or substrings such as in natural language text or repetitive code.
+274,1,3,1,3,What is encryption?,Encryption is the process of converting plaintext into ciphertext using an algorithm and a key to secure the data from unauthorized access.
+275,1,3,1,3,What is the difference between plain text and cipher text?,Plaintext is the original readable data while ciphertext is the scrambled output of the encryption algorithm unreadable without decryption.
+276,1,3,1,3,What inputs does an encryption algorithm require and what does it produce?,An encryption algorithm requires plaintext and a key as inputs and it produces ciphertext as output which is unreadable without the key.
+277,1,3,1,3,What inputs does a decryption algorithm require and what does it produce?,A decryption algorithm requires ciphertext and a key as inputs and produces the original plaintext as output.
+278,1,3,1,3,What is symmetric encryption?,Symmetric encryption uses the same key for both encryption and decryption meaning both the sender and receiver must securely share the key.
+279,1,3,1,3,What is asymmetric encryption?,Asymmetric encryption uses a pair of keys: a public key for encryption and a private key for decryption allowing secure communication without sharing the private key.
+280,1,3,1,3,What is a cipher in the context of encryption?,A cipher is the algorithm or method used for encryption and decryption which determines how plaintext is transformed into ciphertext and vice versa.
+281,1,3,1,3,What is the AES algorithm and where is it used?,The AES (Advanced Encryption Standard) algorithm is a symmetric encryption method used to secure data commonly in online communications and storage.
+282,1,3,1,3,What factors influence the security of an encryption scheme?,Factors influencing the security of an encryption scheme include key length the algorithms strength the implementations security and how well the key is protected.
+283,1,3,1,3,How does the Caesar cipher work?,The Caesar cipher works by shifting the letters of the alphabet by a fixed number encoding each letter by replacing it with another a certain distance away.
+284,1,3,1,3,Why is the Caesar cipher considered insecure?,The Caesar cipher is considered insecure because it has a small key space (only 25 possible shifts) making it vulnerable to brute-force attacks.
+285,1,3,1,3,How can computers brute force decryption?,Computers can brute-force decryption by systematically trying all possible keys until the correct one is found a process made easier by computational power.
+286,1,3,1,3,How do code breakers use word frequency to crack codes?,Code breakers use word frequency analysis to crack ciphers by analyzing how often certain letters or combinations of letters appear in the ciphertext and matching them to language patterns.
+287,1,3,1,3,What is a one-time pad and why is it considered secure?,A one-time pad is a type of encryption where the key is as long as the message used only once and then discarded providing perfect security.
+288,1,3,1,3,What conditions are required to achieve perfect security with a one-time pad?,To achieve perfect security with a one-time pad the key must be random as long as the message and never reused.
+289,1,3,1,3,What challenges arise in creating perfect security?,Challenges in creating perfect security include ensuring the key is truly random securely distributing the key and preventing key reuse.
+290,1,3,1,3,What is computational security in encryption?,Computational security means that while an encryption method may not be theoretically unbreakable it is infeasible to break within a reasonable amount of time with current technology.
+291,1,3,1,3,What is perfect security?,Perfect security refers to encryption methods that theoretically cannot be cracked no matter how much computational power is available (e.g. one-time pads).
+292,1,3,1,3,How are semi-primes used in encryption?,Semi-primes are products of two prime numbers and are used in encryption algorithms like RSA where the difficulty of factoring large semi-primes ensures security.
+293,1,3,1,3,Why might symmetric encryption be preferred for network security?,Symmetric encryption is preferred for network security because it is faster than asymmetric encryption and is more efficient for large amounts of data.
+294,1,3,1,3,What advantage does asymmetric encryption offer for network security?,Asymmetric encryption offers advantages in network security by enabling secure communication without sharing a secret key useful in situations where key distribution is difficult.
+295,1,3,1,3,What is the Diffie-Hellman key exchange and where is it used?,The Diffie-Hellman key exchange allows two parties to securely share a secret key over a public channel typically used to establish a shared encryption key in communication.
+296,1,3,1,3,What is public-key cryptography?,Public-key cryptography uses a pair of keys: a public key for encryption and a private key for decryption allowing secure communication and digital signatures.
+297,1,3,1,3,How does message confidentiality work in public-key cryptography?,In public-key cryptography message confidentiality is achieved by encrypting the message with the recipients public key ensuring only they can decrypt it with their private key.
+298,1,3,1,3,How is message authentication achieved in public-key cryptography?,Message authentication in public-key cryptography is achieved using digital signatures where the sender signs the message with their private key and the recipient verifies it with the senders public key.
+299,1,3,1,3,How can both message confidentiality and authentication be achieved in public-key cryptography?,Both message confidentiality and authentication in public-key cryptography can be achieved by encrypting the message with the recipients public key and signing it with the senders private key.
+300,1,3,2,3,Define database.,A database is an organised collection of related data.
+301,1,3,2,3,What is a flat file database?,A database where all the data is stored into a single table.
+302,1,3,2,3,When can flat file databases be useful?,When there is a smaller amount of data and when the database is static and not accessed frequently.
+303,1,3,2,3,What is a relational database?,A database where the data is held in multiple tables that are linked together using relationships.
+304,1,3,2,3,What is a field?,Fields are category headings for each item of data in a database. 
+305,1,3,2,3,What is a record?,A record is a collection of data for a set of fields. In a database; each row corresponds to a single record.
+306,1,3,2,3,What other word can you use to refer to a field?,Attribute
+307,1,3,2,3,What other word can you use to refer to a table?,Entity
+308,1,3,2,3,What is a primary key?,A primary key is a field(or set of fields) in a database that uniquely identifies each record in the table.
+309,1,3,2,3,What is a foreign key?,A foreign key is a field in a table that appears as the primary key in another table.
+310,1,3,2,3,How are relationships maintained between two databases?,When a primary key in one table is the foreign key in another.
+311,1,3,2,3,What are the benefits of a database?,Reduces the amount of duplicate data; maintaining data integrity; eliminating insertion or update or deletion anomalies.
+312,1,3,2,3,Name some examples of database applications.,Database management systems; CRM systems; web applications and social media websites.
+313,1,3,2,3,What is a DBMS?,A Database Management System is a software application that allows a database administrator to maintain one or more relational databases.
+314,1,3,2,3,Name 2 DBMS?,MySQL; SQLite
+315,1,3,2,3,What is a composite key?,Primary keys that are made up of more than one field.
+316,1,3,2,3,Name the 5 required used SQL commands. ,SELECT; UPDATE; DELETE; INSERT; DROP; JOIN
+317,1,3,2,3,How do you retrieve an item from a database using SQL?,SELECT (tuple of fields);FROM tableName; WHERE condition
+318,1,3,2,3,How do you change values in a database?,UPDATE tableName; SET field = value etc; WHERE criteria;
+319,1,3,2,3,What does the DROP command word do in SQL?,It can be used to delete a table in a database or the entire database.
+320,1,3,2,3,How do you delete a table in SQL?,DROP TABLE tablename
+321,1,3,2,3,How do you delete a database in SQL?,DROP DATABASE databaseName
+322,1,3,2,3,What does the * wildcard do in SQL?,Used after the SELECT command and causes all fields to be selected.
+323,1,3,2,3,How do you use the ORDER BY command in SQL,ORDER BY field (ASC or DESC)
+324,1,3,2,3,What set of symbols represents not equal to in SQL?,<>
+325,1,3,2,3,Name the 5 useful keywords for criteria in SQL?,IN; NOT IN; BETWEEN; IS NULL; LIKE
+326,1,3,2,3,How is the LIKE keyword used in SQL?,WHERE field LIKE a%
+327,1,3,2,3,How is the % wildcard used in SQL?,It can be used with the LIKE command. Place it after the characters; before or both.
+328,1,3,2,3,What is the difference between the _ and the %?,The % represents any number of characters including 0. _ represents a single character.
+329,1,3,2,3,How do you select multiple fields in a single query?,SELECT table1.field1 comma table2.field2 FROM table1 INNER JOIN table2 ON table1.key = table2.key
+330,1,3,2,3,How do you use the INSERT command in SQL?,INSERT INTO tablename (fieldnames) VALUES (values)
+331,1,3,2,3,What needs to be considered when inserting into a table?,Data types must match; foreign keys must be found; some fields may not be allowed to be left blank.
+332,1,3,2,3,How do you use the DELETE command in SQL?,DELETE FROM tablename WHERE criteria
+333,1,3,2,3,What is required for a database to be in 1NF?,Each record must have a primary key; Data must be atomic; There must be no repeating groups of attributes.
+334,1,3,2,3,What does it mean for a data to be atomic?,It means each value in a column must be indivisible. One single value for each cell.
+335,1,3,2,3,What does it mean for there to be repeating groups?,When there is an array of data items in a single cell.
+336,1,3,2,3,What is required for a database to be in 2NF?,There must be no partial dependencies.
+337,1,3,2,3,What does it mean for there to be no partial dependencies?,Partial dependencies arise when a field is only dependent on one of the fields in the composite primary key.
+338,1,3,2,3,Define dependency in terms of databases? ,A value that varies in line with another value. For example a course code and course name will have a shared dependency as they both vary in line with each other.
+339,1,3,2,3,What is the format of the database in standard notation?,table1 (fields) table 2 (fields); underline the primary keys
+340,1,3,2,3,What is required for a database to be in 3NF?,There must be no non-key/transitive dependencies.
+341,1,3,2,3,Define data integrity.,The maintenance and consistency of data in a data store. The data store must reflect the reality it represents.
+342,1,3,2,3,What is the need for data integrity?,When there are many transactions taking place within a database; there is a risk that a database becomes inconsistent. Enforcing data integrity ensures that their data remains consistent.
+343,1,3,2,3,What is referential integrity?,The accuracy and consistency of data within a relationship between tables.
+344,1,3,2,3,What are the 3 key constraints to ensure referential integrity?,Cascade delete; cascade update; foreign key constraint
+345,1,3,2,3,Define transaction processing.,Any information processing that is divided into individual; indivisible operations called transactions.
+346,1,3,2,3,What are the base functionality of databases?,Create; read; update; delete
+347,1,3,2,3,What is the purpose of the ACID rules?,The set of rules that ensure that transaction processing does not compromise data integrity.
+348,1,3,2,3,What does ACID stand for?,Atomicity; consistency; isolation; durability
+349,1,3,2,3,What is atomicity in the context of transaction processing?,The rule that states: A change to a database is either completely performed or not at all.
+350,1,3,2,3,What is consistency in the context of transaction processing?,The rule that states: A change in a database must retain the overall state of the database. 
+351,1,3,2,3,What is isolation in the context of transaction processing?,The rule that states: A transaction must not be interrupted by any other transaction. It must occur in isolation.
+352,1,3,2,3,How can isolation be enforced during database transactions?,Record locking; timestamping 
+353,1,3,2,3,What is record locking in the context of transaction processing?,The process of making a record read-only or hidden. This allows a transaction to be made to a record in isolation of anyone elses transactions.
+354,1,3,2,3,What is timestamping in the context of transaction processing?,Records are given 2 timestamps. One timestamp is when it was last read. The other timestamp is when it was last updated. When writing to a record; both the read and the write stamps must be older than the timestamp of the transaction. When reading a record; only the write timestamp must be older than the transaction timestamp.
+355,1,3,2,3,What is durability in the context of transaction processing?,The rule that states: When a change is made to a database; it must not be lost due to system failure. Essentially; when a change is made; it is immediately written to a permanent secondary storage device.
+356,1,3,2,3,What are the ways that data can be captured?,Paper based; optical character recognition; optical mark recognition; QR codes; magnetic strips; sensors.
+357,1,3,2,3,What is the function of a DBMS?,Provides a layer of abstraction for the user and programmer. It ensures that data is integral by: Prevention of duplicate primary keys; enforcing validation rules; managing multiple users.
+358,1,3,2,3,Name 3 formats of exchanging data.,CSV; JSON; XML
+359,1,3,3,3,Define malware?,Software that has malicious intent.
+360,1,3,3,3,Name 5 types of malware.,Viruses; Worms; Trojans; Spyware; Ransomware.
+361,1,3,3,3,Name 3 vulnerabilities that allow malware to attack.,Human weakness; out of date software; weakness in code.
+362,1,3,3,3,Define virus.,A malware that is self replicating; attaching itself to files and spreading by creating copies of itself.
+363,1,3,3,3,Name an example of a virus.,The Meliassa virus (1999). Used a macro to send an email to the first 50 contacts. 80 million dollars of damage.
+364,1,3,3,3,Define worm.,A malware that is self replicating but does not require a host program to spread. They can replicate independently.
+365,1,3,3,3,Name an example of a worm.,Mydoom worm (2004). Caused hosts to carry out a distributed denial of service attack against tech companies. 38 billion dollars of damage. 
+366,1,3,3,3,Define trojan.,A piece of software designed to look legitimate to trick the user into executing it. However; it also performs malicious actions allowing a hacker to have control over a computer.
+367,1,3,3,3,Name an example of a trojan.,Zeus trojan (2007). Stole passwords including bank account passwords. 
+368,1,3,3,3,Define spyware.,A type of malware that is installed on a device without the users knowledge. It captures data from the device and sends it back to the hacker.
+369,1,3,3,3,Give an example of a type of spyware.,Keylogger is a spyware that records all the key a user presses; including keys of usernames and passwords.
+370,1,3,3,3,Define ransomware.,A form of malware that locks a computer or encrypts files. This attacker then demands a fee is paid in order to give the user access to their computers again.
+371,1,3,3,3,Name an example of ransomware.,WannaCry worm. Infected 200000 computers and caused 19000 NHS appointments to be cancelled. 
+372,1,3,3,3,Define firewall.,A network security device or software monitors traffic between two networks. It ensures that no malicious data enters the trusted network and that no blocked data leaves the network.
+373,1,3,3,3,What is static filtering?,A method used by firewalls that involves checking each inbound packet against a set of rules. Static filtering specifically looks at the header of each packet (IP address and port numbers).
+374,1,3,3,3,Why is static filtering limited?,Malware could still enter a network through sources with seemingly legitimate connection - such as by phishing.
+375,1,3,3,3,What is stateful inspection?,This is a method carried out by the firewall to check payload of packets; analyse the packet types and monitor the state of data flow. This can involve keeping track of each conversation in a connection table.
+376,1,3,3,3,What is a proxy server?,A server that sits between a client device and the firewall. 
+377,1,3,3,3,What are the 3 purposes of a proxy survey?,Providing anonymity to the client. Allows web filtering of inappropriate content. Provides web page cache for faster access speeds.
+378,1,3,3,3,What is a NIC?,A network interface controller. A hardware device that is used to connect a device to a network. It converts incoming data into the digital data understandable by the device and outgoing data into appropriate data transmission signals.
+379,1,3,3,3,What is a MAC address?,A Media Access Control address is a unique code that is given to every NIC. This means it uniquely identifies every device on a network.
+380,1,3,3,3,What is hub?,Send an incoming message to all devices connected to it. This is inefficient as it should only send data to the intended destinations.
+381,1,3,3,3,What is a switch?,A hardware network component that is used to navigate traffic across a network. It sends incoming data to only the device that the message is intended for.
+382,1,3,3,3,What is a router?,A hardware device that forwards data packets between networks. They manage traffic and calculate the most efficient route for packets to reach their destination.
+383,1,3,3,3,What is a core router?,A hardware device found on the backbone of the internet. These routers use routing tables to determine the most efficient route for packets to be sent.
+384,1,3,3,3,What is a modem?,Modulator/demodulator. Is used to change a signal so that it can be sent through a cable that uses a different technology.
+385,1,3,3,3,What is a network access device?,A hardware device that contains a WAP; router; switch and modem. It is designed for domestic use and makes it easier to connect to the internet.
+386,1,3,3,3,What is the UTP cable?,Unshielded twisted pair cable/ ethernet cable. It is called unshielded because it does not require any shielding as the signals cannot be interfered with. Maximum length 100 metres. 
+387,1,3,3,3,What are fibre-optic cables? ,A cable that uses pulses of light to transmit data. Data can be transmitted over a distance of 2km. High quality fibre optics can travel 100km. Light signals can be regenerated by repeaters to strengthen the light; this allows for overseas travel.
+388,1,3,3,3,What is a WAP?,Wireless access point. Allows wireless devices to connect to a local area network.
+389,1,3,4,3,Define Search Engine.,A software program designed to allow users to retrieve web pages. They are responsible for indexing and organising data from the internet to provide users with relevant results for a given input. 
+390,1,3,4,3,Define Web Browser.,A web browser is a client-side software designed to interpret and render web content using the HTML; CSS and JavaScript provided by the web page. 
+391,1,3,4,3,What is meant by client-side processing?,Any operations that are carried out by hardware on the client side of the client-server relationship.
+392,1,3,4,3,What are the advantages of client-side processing?,Offloading processing to the client reduces the load on the server and reduces communications bandwidth. 
+393,1,3,4,3,What are the disadvantages of client-side processing?,Users can maliciously alter the program which could allow them to bypass a verification or attack the server using SQL injection.
+394,1,3,4,3,How can the client-side processing risks be mitigated?,Running scripts in a sandbox meaning that the code is isolated from the OS and most of the files.
+395,1,3,4,3,What is server-side processing?,Refers to the operations that are carried out on the server.
+396,1,3,4,3,What opportunities come with server-side processing?,Storage of a users account information allows aspects of the page to be customised. Server-side scripts can be optimised for a specific purpose. Scripts are completely hidden from the client which reduces potential risks.
+397,1,3,4,3,What are the advantages of server-side processing for developers?,There is more control over the environment that scripts are executed in. Scripts are hidden which protects intellectual copyright and malicious code tampering. Servers can optimise code to cope with heavy processing demands.
+398,1,3,4,3,What are the two types of web standards?,De jure are standards that are regulated by official bodies. De facto are standards that arise from popular use.
+399,1,3,4,3,Name 2 de jure standards?,ICANN; JPEG
+400,1,3,4,3,What is the process of rendering in HTML?,Rendering in HTML refers to the process where the browser interprets HTML code and displays the resulting page on the screen.
+401,1,3,4,3,Define semantic HTML and explain its benefits.,Semantic HTML uses meaningful tags (like <header> <footer> <article>) that describe the structure and content improving accessibility and SEO.
+402,1,3,4,3,How does using semantic elements like <header> improve accessibility?,Using semantic elements like <header> improves accessibility by helping screen readers understand the page structure providing better navigation for users with disabilities.
+403,1,3,4,3,Why might using semantic HTML improve search engine ranking?,Using semantic HTML improves search engine ranking by providing a clear structure and meaning to the content allowing search engines to better index and understand the page.
+404,1,3,4,3,What is the purpose of the <html> <head> and <body> tags in an HTML document?,The <html> <head> and <body> tags define the basic structure of an HTML document where <html> is the root element <head> contains metadata and <body> contains the content to display.
+405,1,3,4,3,Explain the use of the <p> tag in HTML.,The <p> tag is used to define paragraphs in HTML.
+406,1,3,4,3,How are comments written in HTML?,Comments in HTML are written using <!-- comment --> to provide explanations or notes in the code that are ignored by the browser.
+407,1,3,4,3,What is the purpose of heading tags (<h1> to <h6>) in HTML and how does <h1> affect search indexing?,Heading tags (<h1> to <h6>) define headings of different levels with <h1> being the most important and impacting search engine rankings by indicating the main topic of the page.
+408,1,3,4,3,How is the <img> tag used to insert images in HTML?,The <img> tag is used to insert images into HTML where the src attribute specifies the image file and the alt height and width attributes provide alternate text and size specifications.
+409,1,3,4,3,What are the src alt height and width attributes in the <img> tag?,The src attribute specifies the image source alt provides alternate text for accessibility and height and width define the image dimensions in the <img> tag.
+410,1,3,4,3,Describe how to use a relative path in the src attribute to load an image from a subfolder.,"A relative path in the src attribute is used to load an image from a subfolder by specifying the folder and image file e.g. src=""images/pic.jpg""."
+411,1,3,4,3,Explain the purpose of the <a> tag and its href attribute in creating hyperlinks.,The <a> tag is used to create hyperlinks where the href attribute specifies the target URL or location within the document.
+412,1,3,4,3,What is the difference between <ol> and <ul> tags and how is <li> used with these tags?,The difference between <ol> (ordered list) and <ul> (unordered list) tags is that <ol> displays items in a numbered order while <ul> displays items with bullets. The <li> tag is used to define each list item.
+413,1,3,4,3,How does the <form> tag work and what are the roles of type name and id attributes in form inputs?,The <form> tag defines an HTML form with type name and id attributes in form inputs to specify input types identify the form elements and allow for easier interaction via JavaScript.
+414,1,3,4,3,What is the purpose of the <div> tag in HTML?,The <div> tag is used to group elements in an HTML document for styling or layout purposes often used to create sections of content.
+415,1,3,4,3,What are CSS rule-sets and what do they consist of?,CSS rule-sets consist of selectors (which target elements) and declarations (which define the styles) written in a {property: value} format.
+416,1,3,4,3,Explain the purpose of element ID and class selectors in CSS.,Element ID and class selectors in CSS target HTML elements by their type ID or class attribute respectively to apply styles to specific elements.
+417,1,3,4,3,What is an external stylesheet and how is it linked to an HTML page?,An external stylesheet is a separate CSS file linked to an HTML page using the <link> tag allowing styles to be applied to multiple pages.
+418,1,3,4,3,How do inline styles work in HTML?,Inline styles are written directly within HTML tags using the style attribute defining individual styles for specific elements.
+419,1,3,4,3,Explain how to use the <script> tag to embed JavaScript in an HTML file.,The <script> tag is used to embed JavaScript code directly into an HTML document either in the <head> or <body> section.
+420,1,3,4,3,How are functions defined in JavaScript? Provide an example.,Functions in JavaScript are defined using the function keyword followed by the function name parameters and block of code to execute.
+421,1,3,4,3,Describe how variables are defined in JavaScript and why it is case-sensitive.,Variables in JavaScript are defined using var let or const with case-sensitivity meaning that Variable and variable are treated as different identifiers.
+422,1,3,4,3,What is an if statement and how is it used in JavaScript?,An if statement in JavaScript is used to execute code conditionally based on whether a specified condition evaluates to true.
+423,1,3,4,3,Describe how a for loop works in JavaScript and give an example.,A for loop in JavaScript iterates over a block of code a set number of times defined by an initial condition condition check and increment statement.
+424,1,3,4,3,How does a while loop function in JavaScript?,A while loop in JavaScript repeatedly executes a block of code as long as a specified condition evaluates to true.
+425,1,3,4,3,How is an array defined in JavaScript? Provide an example.,An array in JavaScript is defined using square brackets and can store multiple values e.g. let arr = [1 2 3];.
+426,1,3,4,3,What does the document.write() method do and when might it be used?,The document.write() method writes content directly to the HTML document and is typically used for quick testing or demonstrations but is not recommended for production.
+427,1,3,4,3,How can JavaScript be used to change the content of an HTML element?,JavaScript can change the content of an HTML element by using methods like getElementById to access the element and modifying its innerHTML property.
+428,1,3,4,3,Describe how a forms text input can be accessed and displayed using JavaScript.,A forms text input can be accessed in JavaScript using document.getElementById( 'inputID' ).value to retrieve or display the entered value.
+429,1,3,4,3,How can an external JavaScript file be linked to an HTML page?,An external JavaScript file is linked to an HTML page using the <script> tag with a src attribute that points to the files location.
+430,1,3,4,3,In the client-server model what is the role of the client and the server?,In the client-server model the client is responsible for making requests and the server processes the requests and sends back the responses.
+431,1,3,4,3,Describe the benefits of client-side processing.,Client-side processing benefits from faster user interaction as it reduces server load and allows dynamic updates without refreshing the page.
+432,1,3,4,3,What are some security risks associated with client-side processing and how are they mitigated?,Security risks of client-side processing include exposure to attacks like Cross-Site Scripting (XSS) which can be mitigated by sanitizing user input and using proper security measures.
+433,1,3,4,3,What are the advantages of server-side processing for system developers?,Server-side processing allows for more control and security over data processing especially for sensitive tasks like authentication and database management.
+434,1,4,1,3,Filler Question 14101,Filler Answer 14101
+435,1,4,1,3,Filler Question 14102,Filler Answer 14102
+436,1,4,1,3,Filler Question 14103,Filler Answer 14103
+437,1,4,1,3,Filler Question 14104,Filler Answer 14104
+438,1,4,1,3,Filler Question 14105,Filler Answer 14105
+439,1,4,1,3,Filler Question 14106,Filler Answer 14106
+440,1,4,1,3,Filler Question 14107,Filler Answer 14107
+441,1,4,1,3,Filler Question 14108,Filler Answer 14108
+442,1,4,1,3,Filler Question 14109,Filler Answer 14109
+443,1,4,1,3,Filler Question 14110,Filler Answer 14110
+444,1,4,1,3,Filler Question 14111,Filler Answer 14111
+445,1,4,1,3,Filler Question 14112,Filler Answer 14112
+446,1,4,1,3,Filler Question 14113,Filler Answer 14113
+447,1,4,1,3,Filler Question 14114,Filler Answer 14114
+448,1,4,1,3,Filler Question 14115,Filler Answer 14115
+449,1,4,2,3,What are the steps to add an item to an unordered linked list?,Check if memory is available to create a new node and set the new nodes pointer to null then update the head to point to the new node.
+450,1,4,2,3,How do you traverse a linked list?,In an unordered linked list the new node is inserted at the head by pointing the new nodes next pointer to the current head then updating the head to point to the new node.
+451,1,4,2,3,What are the steps to add an item to an ordered linked list?,In an ordered linked list traverse the list to find the correct position for the new node then insert it by adjusting the pointers of the previous and next nodes to maintain order.
+452,1,4,2,3,How do you delete a node from a linked list?,Check if the list is empty traverse to the desired node adjust the previous nodes pointer to bypass the node to be deleted and free the nodes memory.
+453,1,4,2,3,What is a graph?,A graph is a collection of nodes (vertices) and edges (connections) used to represent relationships in data structures.
+454,1,4,2,3,Where are graphs used?,Graphs are used in routing algorithms network models social networks recommendation systems and for representing hierarchical data structures like file systems.
+455,1,4,2,3,How can a stack be implemented?,A stack can be implemented using an array where the stack operations (push pop) are applied on the arrays top index or using a linked list where elements are added or removed at the head.
+456,1,4,2,3,How do you push an item onto a stack?,To push an item onto a stack check if the stack is full increment the top pointer and place the item at the new top of the stack.
+457,1,4,2,3,How do you pop an item off a stack?,To pop an item from a stack check if the stack is empty access the top item remove it and decrement the top pointer to reflect the new top item.
+458,1,4,2,3,How is the is_empty function implemented in a stack?,The is_empty function checks if the stacks top pointer is -1 (empty for array-based implementation) or if the head pointer is null (empty for linked list-based implementation).
+459,1,4,2,3,How is the is_full function implemented in a stack?,The is_full function checks if the stacks top pointer equals the arrays maximum size (array implementation) or if memory is exhausted (linked list implementation).
+460,1,4,2,3,Where are stacks used?,Stacks are used in managing function calls (call stack) parsing expressions (postfix and infix) and implementing backtracking algorithms.
+461,1,4,2,3,What is a linear queue?,A linear queue is a simple queue where elements are inserted at the rear and removed from the front following the FIFO principle.
+462,1,4,2,3,What is a circular queue?,A circular queue is a queue in which the last position connects back to the first position to efficiently use space in the array by wrapping around when the end is reached.
+463,1,4,2,3,How can a queue be implemented?,A queue can be implemented using an array with two pointers (front and rear) or a linked list with pointers to the first and last nodes.
+464,1,4,2,3,How is the enqueue function implemented?,To enqueue check if the queue is full insert the item at the rear and adjust the rear pointer. In a circular queue the rear pointer wraps around when it reaches the end.
+465,1,4,2,3,How is the dequeue function implemented?,To dequeue check if the queue is empty remove the item from the front and adjust the front pointer. In a circular queue the front pointer wraps around if needed.
+466,1,4,2,3,How is the is_empty function implemented in a linear queue?,The is_empty function checks if the front pointer equals the rear pointer for a linear queue or if the front pointer is null for a linked list implementation.
+467,1,4,2,3,How is the is_full function implemented in a linear queue?,The is_full function checks if the rear pointer has reached the maximum index (in an array) or if the queue has reached its capacity (in a linked list implementation).
+468,1,4,2,3,How is the index pointer adjusted in a circular queue?,In a circular queue the index pointer is adjusted by wrapping around when the rear or front pointer exceeds the maximum index of the queue.
+469,1,4,2,3,How is the is_empty function implemented in a circular queue?,The is_empty function checks if the front pointer equals the rear pointer indicating the queue is empty in a circular queue.
+470,1,4,2,3,How is the is_full function implemented in a circular queue?,The is_full function checks if the next position after the rear pointer equals the front pointer indicating the queue is full in a circular queue.
+471,1,4,2,3,What characteristics can a data structure be described with?,Concrete or Abstract; contiguousness; mutability; dynamic or static; data type variation; number of dimensions.
+472,1,4,2,3,What does it mean for data to be stored contiguously?,It means that each element is stored sequentially with no gaps.
+473,1,4,2,3,What is an advantage of storing data contiguously?,It allows for more efficient access of data items as the exact location of an item can be calculated easily and accessed directly.
+474,1,4,2,3,What is a disadvantage of storing data contiguously?,There is less flexible use of memory. If the data structure uses all the memory locations it was allocated and the next memory location is already occupied; no more items will be able to be added to the data structure contiguously.
+475,1,4,2,3,What is a static data structure?,A data structure with a fixed size; allocated at compile time or initialisation. The size cannot change during run time.
+476,1,4,2,3,What is a dynamic data structure?,A data structure whose size can change during run time. This can be done by storing data non-contiguously and allocating memory locations during run time.
+477,1,4,2,3,Name the prime example of a dynamic data structure.,Linked list
+478,1,4,2,3,What properties do arrays have?,Contiguously stored; mutable; static or dynamic; homogeneous data type; any number of dimensions.
+479,1,4,2,3,What is a record?,A data structure that consists of a number of fields. Fields each have a single data type. Every field has an identifier.
+480,1,4,2,3,What is a data structure?,A collection of organised data that allows a computer to access the elements more efficiently than if they were stored in an unrelated manner.
+481,1,4,2,3,How can records be implemented?,In-built record commands classes; dictionaries.
+482,1,4,2,3,What are the properties of a tuple?,Contiguously stored; immutable; static; heterogeneous data types.
+483,1,4,2,3,Name a common use of a tuple?,Returning multiple values from a function; storing constant collections of data such as RGB codes or coordinates.
+484,1,4,2,3,Why are lists considered to be abstract? ,The term list describes the logical behaviour and functionalities of sequentially stored data elements but not how they are implemented. Lists can be implemented by both an array or a linked list.
+485,1,4,2,3,What are the properties of a list?,Abstract; mutable; contiguous or non-contiguous; heterogeneous data types. They describe a collection of ordered data but not how it is implemented.
+486,1,4,2,3,When should you choose a static array instead of a linked list?,When you know the size of the array in advance and require efficiency of sorting and searching algorithms. For example; binary search is inefficient to use on a linked-list. Static arrays allow for random access of items which have time efficiency of O(1).
+487,1,4,2,3,How are dynamic arrays resized?,A whole new array is created to meet new size requirements.
+488,1,4,3,3,Filler Question 14301,Filler Answer 14301
+489,1,4,3,3,Filler Question 14302,Filler Answer 14302
+490,1,4,3,3,Filler Question 14303,Filler Answer 14303
+491,1,4,3,3,Filler Question 14304,Filler Answer 14304
+492,1,4,3,3,Filler Question 14305,Filler Answer 14305
+493,1,4,3,3,Filler Question 14306,Filler Answer 14306
+494,1,4,3,3,Filler Question 14307,Filler Answer 14307
+495,1,4,3,3,Filler Question 14308,Filler Answer 14308
+496,1,4,3,3,Filler Question 14309,Filler Answer 14309
+497,1,4,3,3,Filler Question 14310,Filler Answer 14310
+498,1,4,3,3,Filler Question 14311,Filler Answer 14311
+499,1,4,3,3,Filler Question 14312,Filler Answer 14312
+500,1,4,3,3,Filler Question 14313,Filler Answer 14313
+501,1,4,3,3,Filler Question 14314,Filler Answer 14314
+502,1,4,3,3,Filler Question 14315,Filler Answer 14315
+503,1,5,1,3,What year was the Data Protection Act enacted?,1998-
+504,1,5,1,3,What is the purpose of the Data Protection Act?,To ensure that organisations keep information about users fairly and transparently.
+505,1,5,1,3,What are the principles of the Data Protection Act?,Information must be: Used fairly; lawfully and transparently; Used for specified explicit reasons; Accurate and kept up to date; Kept for no longer than necessary; kept securely.
+506,1,5,1,3,Name a case study where the Data Protection act was used successfully.,In 2008; British Airways was forced to change its data handling practices under the Data Protection Act.
+507,1,5,1,3,Name a case study where the Data Protection Act was insufficient.,In 2007; HMRC had a data breach where 25 million individuals data was lost.
+508,1,5,1,3,Name 2 amendments of the Data Protection Act that improved it.,The General Data Protection Regulation (GDPR)(2018) which better defined the rights of the individual and applied to the entirety of the EU rather than just the UK. The Privacy and Electronic Communication Regulation (PECR)(2003) specified laws that apply to electronic communication; this included a cookie law which forced companies to ask for consent before collecting user data. 
+509,1,5,1,3,What year was the Computer Misuse Act enacted?,1990-
+510,1,5,1,3,What is the purpose of the Computer Misuse Act?,To ensure that individuals computers are not accessed without permission and to ensure that computers are not used to commit crimes.
+511,1,5,1,3,What amendments have been made to the Computer Misuse Act?,2006 - increase of prison sentence from 5 years to 10 years for impairing a computer. 2015 - Serious Crime Act invoked a new offence which had a 14 year or life sentence.
+512,1,5,1,3,Name an example of where the Computer Misuse Act was used to prosecute someone successfully.,In 2003 Joseph Caffrey used a Trojan to gain access to US military computers. He was found and paid heavy fines. This showed the world the governments capabilities to trace back misuse to a user which deterred others from committing similar offences.
+513,1,5,1,3,Name an example of how a prosecution could have been successful but the CMA did not exist at the time.,In 1984 Robert Shifreen and Stephen Gold gained unauthorised access to a BT Prestel admin account and found Prince Philips email box. Prosecution found it very difficult and they were only given a small fine. 
+514,1,5,1,3,When was the Copyright Design and Patents Act enacted?,1988-
+515,1,5,1,3,What does the Copyright Design and Patents Act outline?,It outlines the rights of an individual who created an original piece of work. People are not allowed to copy; distribute or adapt someones original work.
+516,1,5,1,3,What could happen if someone violates the Copyright of someone?,The copyright holder may claim profits receive compensation for profit loss and take ownership of the work that used the copyrighted work. In addition the copier could receive imprisonment.
+517,1,5,1,3,What amendments have been made to the Copyright Design and Patents Act?,The Copyright and Rights in Database 1997. The Copyright (computer program)(amendment) Regulations 1992.
+518,1,5,1,3,Name a case study of where the Copyright Design and Patents Act was used to successfully prosecute an organisation or individual.,IFPI - a record label company had original works copyrighted by Pirate Bay in 2011. The Pirate Bay was blocked in the UK and paid a fine.
+519,1,5,1,3,What year was the Regulation of Investigatory Powers Act enacted?,2000-
+520,1,5,1,3,What rights are given to the police and public bodies in the RIPA?,They can demand customer data from an ISP without the customer knowing. They can carry out mass surveillance They can demand encryption keys. 
+521,1,5,1,3,What are the arguments for the RIPA?,Only brings the digital world closer to the real world; Protects national security; prevents crimes.
+522,1,5,1,3,What are the arguments against the RIPA?,Invasion of privacy; Abuse of power.
+523,1,5,1,3,Name an example of where the RIPA was used successfully.,The 2005 7-7 bombings. Police used phone tapping and communication interception to trace the attacks to Osama Bin Ladens al Qaeda. This enabled future plots to be prevented.
+524,1,5,1,3,Name an example of where the RIPA was used as an abuse of power.,The Nottingham City Council used it to intercept communication of parents to see whether a students absence from school had been lied about in 2010.
+525,1,5,1,3,Name two amendments of the RIPA?,The IPA 2016 allows for bulk data collection. The Protection of Freedoms Act 2012 gives more privacy to the individual.
+526,1,5,2,3,What are the negative impacts that technology has on the environment?,E-waste - 23% ends up in landfill of developing countries even though made illegal by the Basel Convention; energy consumption - cloud storage makes up 3% of the global energy consumption which is twice as much as the whole of the UK; consumption of rare materials - europium; mining- deforestation.
+527,1,5,2,3,What are the negative environmental impacts of e-waste?,Burning e-waste by developing countries pollutes the air and water. Mercury and other toxic materials can be damaging to those who burn the e-waste.
+528,1,5,2,3,What are the negative impacts of energy consumption?,Energy primarily comes from fossil fuels which the burning of emits CO2 emissions. 210kg of CO2 is released into the atmosphere to manufacture a single laptop according to the European Week for Waste Reduction.
+529,1,5,2,3,How do societies encourage the disposal of electronic devices?,Planned obsolescence; upgrade culture.
+530,1,5,2,3,What are the negative impacts of mining ores which are used for technology?,Exploitation of cheap and unethical labour from other countries. Over half the cobalt comes from the Democratic Republic of Congo where child labor is prevalent. Deforestation and habitat destruction caused by mining.
+531,1,5,2,3,What are the positive impacts that technology has on the environment?,Paperless approach; remote working; pollution and wildlife monitoring; more efficient transport e.g. self driving cars.
+532,1,5,2,3,What is a real life example of wildlife monitoring using technology.,Use of GPS tracking; radio collars to repopulate the Bavarian National Park with Lynx. 
+533,1,5,2,3,What are the negative impacts of AI?,Bias and Discrimination; Job Displacement; Misuse; Lack of Human Control.
+534,1,5,2,3,What are the positive impacts of AI?,Improved healthcare from faster and more accurate medical diagnoses. Increased productivity as repetitive tasks can be automated which allows humans to focus on innovation. Improvements in environmental monitoring and analysing.
+535,1,5,2,3,What examples of jobs can be displaced by AI?,Manufacturing; transportation; customer service.
+536,1,5,2,3,What are the advantages of government surveillance?,Stops crime and protects citizens. Protects national security for example the 2005 7/7 bombings.  
+537,1,5,2,3,What are the disadvantages of government surveillance?,Invasion of privacy and abuse of power.
+538,1,5,2,3,How has surveillance increased in recent years?,More monitoring technology has been introduced. This includes Ring Doorbells which collect video data and the Amazon Alexa which are constantly listening. 
+539,1,5,2,3,What is algorithmic bias?,The way in which an algorithm may produce results that point towards specific viewpoints.
+540,1,5,2,3,What are the negative impacts of algorithmic bias?,They produce results that may be harmful. These results are not monitored by humans to see if they are ethically acceptable. Filter bubbles are created. This is when a user will only be given content they resonate with and other content is filtered out. This can cause people to have less diverse and even polarising views.
+541,1,5,2,3,How may AI develop a bias?,If there is an inherent fault with the program or if the data that the AI was trained with has biases.
+542,1,5,2,3,What are the positive impacts of censorship?,Prevention of hate speech; maintains public morality; protects children; prevents the spreading of false information.
+543,1,5,2,3,What are the negative impacts of censorship?,Can be used to manipulate political views by corrupt governments. Suppresses freedom of expression. Limits a societys education about the world.
+544,1,5,2,3,Name an example of where censorship has been used to manipulate political views.,Russia has censored people from talking about the Ukraine war that reflects badly on Russia. This can lead to citizens being uneducated about what is actually happening.
+545,1,5,2,3,Name an example of where censorship has been used to maintain public morality.,Saudi Arabia censors films that do not promote Islamic views.
+546,1,5,2,3,Name an example of where censorship has been used to prevent hate speech.,The Directive on Combating Certain Forms and Expressions of Racism and Xenophobia by Means of Criminal Law (2018) is a European Union law that requires that social media platforms remove hateful content within 24 hours of being flagged.
+547,1,5,2,3,Name an example of where censorship has been used to protect children?,The Childrens Online Privacy Protection Act(COPPA)(1998). Prohibits harmful content and data collection of children under the age of 13. 
+548,1,5,2,6,What are some examples of automated systems that benefit society?,Unmanned Aerial Vehicles (UAVs) or drones for emergency response and search and rescue. Self driving cars which can be safer for humans. 
+549,1,5,2,3,How is government data collection tackled and give an example.,Encryption stops data interception. Whatsapp uses encryption. 2013 Snowden Effect due to government whistleblower.
+550,1,5,2,3,What are the disadvantages of data collection by governments and organisations?,Privacy violations; data misuse; security risks.
+551,1,5,2,3,How can piracy be carried out?,Using torrent websites to download content illegally without paying. Peer-to-peer file sharing technologies are used for distribution of pirated content. VPNs are used to bypass geographical restrictions and also hide the identity of the user.
+552,1,5,2,3,What are the negative impacts of piracy?,The individuals and companies responsible for creating and selling the pirated media will lose out on profits they should be making. Piracy is a violation of copyright laws. It is also ethically wrong. 
+553,1,5,2,3,How are accessibility requirements enforced by the World Wide Web?,They publish a specification named the Web Content Accessibility Guidelines. 
+554,1,5,2,3,Name examples of cultural differences in the expectation of online content.,In English text is read from left to right. In Arabic text is read from right to left. Colours can have different meanings depending on the country. In western countries red can mean danger. In China red means good luck.
+555,1,5,2,3,How may a designer want to implement colour to be inclusive?,Choose contrasting colours that someone with colour blindness will be able to distinguish and offer alternative colour schemes.
+556,1,5,2,3,Name an example of how the world has made computer systems more accessible for other countries.,Introduction of multiple languages and emojis in character sets; such as Unicode.
+557,2,1,1,3,Define the computational technique - abstraction?,Abstraction is the process of separating ideas from particular realities. It involves removal of unnecessary detail and focus only on the necessary detail.
+558,2,1,1,3,What is representational abstraction?,Simplifying a problem by only including the relevant details. The simplified problem is a representation of reality.
+559,2,1,1,3,What is abstraction by generalisation?,When things with shared characteristics are grouped into one. 
+560,2,1,1,3,What is the need for abstraction?,It can make a program easier to understand and use. It can make programming less complicated.
+561,2,1,1,3,What are the advantages of abstraction?,Reduces time to program; Reduces complexity of the code through abstraction by generalisation; Reduces memory requirements of the system running the code; Simplifies the problem making it easier to solve; Allows programmers to focus on the core aspects of the problem.
+562,2,1,1,3,What are the different types of abstraction?,Abstraction by generalisation; Representation abstraction; Data abstraction; procedural abstraction; object-oriented abstraction.
+563,2,1,1,3,Name 3 examples of where abstraction can be used.,File management software provides an abstraction of files and directories for the user in the form of a Graphical User Interface. They hide information about where the files are actually stored. Programmers use reusable objects which lets a programmer use the objects methods without having to understand the details of how they work. Train maps hide all details such as infrastructure of stations and even the exact direction and shapes of the train lines. They maintain the general directions; the names of stops and lines.
+564,2,1,2,3,What is thinking ahead?,Identifying the inputs; outputs and preconditions that must be addressed before solving a problem. 
+565,2,1,2,3,What are the advantages of thinking ahead?,Reduces errors made when actually developing. Improves efficiency of development.
+566,2,1,2,3,What is the benefit of caching?,It allows data to be retrieved faster.
+567,2,1,2,3,What are the drawbacks of caching?,It can compromise data integrity. If someone else changes the original data store whilst you have it cached; your cached version may override the other changes made to the data. Caching algorithms are complicated and they may be incorrect. This means there will be data being stored that does not actually have to be.
+568,2,1,2,3,What is caching?,The process of storing data that is anticipated to be required or frequently used in a data store that is easier to access than the original data store.
+569,2,1,2,3,Name examples of systems that use caching?,CPU; web pages are cached by your web browser.
+570,2,1,2,3,What is prefetching?,When the processor requests data from RAM before it is actually required. This data is stored in cache and allows faster access of that data.
+571,2,1,2,3,What are the benefits of reusing components?,Shortens development time. Reduces redundant code. Makes a program easier to read. Removes the need to test that code as it has already been tested.
+572,2,1,2,3,Name examples of how programmers could reuse code.,Using libraries.
+573,2,1,3,3,What is the computational thinking technique - Thinking Procedurally?,Thinking of a problem in terms of the different procedures or subproblems that it is made up of. This requires problem decomposition.
+574,2,1,3,3,What is one method of thinking procedurally?,Creating a top-down decomposition diagram.
+575,2,1,3,3,What are the advantages of thinking procedurally?,Allows a problem to be split up into its procedures which are easier to think about and program. These problems can be split between programmers to work on. 
+576,2,1,3,3,Filler Question 21301,Filler Answer 21301
+577,2,1,3,3,Filler Question 21302,Filler Answer 21302
+578,2,1,3,3,Filler Question 21303,Filler Answer 21303
+579,2,1,3,3,Filler Question 21304,Filler Answer 21304
+580,2,1,3,3,Filler Question 21305,Filler Answer 21305
+581,2,1,4,3,Filler Question 21401,Filler Answer21401
+582,2,1,4,3,Filler Question 21402,Filler Answer21402
+583,2,1,4,3,Filler Question 21403,Filler Answer21403
+584,2,1,4,3,Filler Question 21404,Filler Answer21404
+585,2,1,4,3,Filler Question 21405,Filler Answer21405
+586,2,1,4,3,Filler Question 21406,Filler Answer21406
+587,2,1,4,3,Filler Question 21407,Filler Answer21407
+588,2,1,4,3,Filler Question 21408,Filler Answer21408
+589,2,1,4,3,Filler Question 21409,Filler Answer21409
+590,2,1,4,3,Filler Question 21410,Filler Answer21410
+591,2,1,4,3,Filler Question 21411,Filler Answer21411
+592,2,1,4,3,Filler Question 21412,Filler Answer21412
+593,2,1,4,3,Filler Question 21413,Filler Answer21413
+594,2,1,4,3,Filler Question 21414,Filler Answer21414
+595,2,1,4,3,Filler Question 21415,Filler Answer21415
+596,2,1,5,3,Filler Question 21501,Filler Answer 21501
+597,2,1,5,3,Filler Question 21502,Filler Answer 21502
+598,2,1,5,3,Filler Question 21503,Filler Answer 21503
+599,2,1,5,3,What are the advantages of concurrent processing?,More efficient use of the CPU because whilst receiving an input for one process; other processes can be executed. It makes a system more responsive as it allows processes to be executed and user inputs to be responded to seemingly at the same time. 
+600,2,1,5,3,What are the disadvantages of concurrent processing?,When multiple processes are trying to access the same resource; the OS will have to let the processes access it one after the other. Deadlock can occur when 2 processes need access to a resource that the other is currently accessing.
+601,2,1,5,3,What is concurrent processing?,When processes can be executed at the same time. The processes can be running on different cores. The processes can also be given processor time slices to execute seemingly at the same time.
+602,2,1,5,3,What is thinking concurrently?,Being able to identify which parts of a program need to happen at the same time and which parts of the program need to be done in sequence.
+603,2,1,5,3,What is parallelism?,When a process can be split up and processed in parallel by multiple cores.
+604,2,2,1,3,What is the sequence programming construct?,When instructions are written one after the other.
+605,2,2,1,3,What is the iteration programming construct?,When the same instructions are repeatedly executed.
+606,2,2,1,3,What is condition-controlled iteration?,When the repeating instructions are iterated for as long as a certain boolean condition is met.
+607,2,2,1,3,What is count-controlled iteration?,When the repeating instructions are iterated for a specific predefined number of times. 
+608,2,2,1,3,What is the selection programming construct?,When instructions are executed only if a certain condition is met.
+609,2,2,1,3,What is recursion?,The ability of a subroutine to call itself.
+610,2,2,1,3,What is required from a recursive algorithm?,A base case - condition that when met will not call the subroutine again which will allow the recursion to stop; A recursive case - the part of the algorithm that will call itself again with a smaller version of the problem; the base case must be met.
+611,2,2,1,3,Why is recursion used?,Some algorithms and data structures are recursive by nature. Recursive algorithms can seem simpler with fewer steps in some cases.
+612,2,2,1,3,What are some reasons against recursion?,They are harder to trace and follow as you have to keep track of multiple instances of the function. They use more memory as they need to store multiple stack frames. Slower as stack operations need to be managed.
+613,2,2,1,3,What is a local variable?,A variable that is only accessible within a specific part of a program such as a subroutine.
+614,2,2,1,3,What is a global variable?,A variable that is accessible from anywhere in a program.
+615,2,2,1,3,What is a procedure?,A set of instructions that can be called using the identifier of the procedure.
+616,2,2,1,3,What is a function?,A set of instructions that can be called using the identifier of the procedure but also returns a value 
+617,2,2,1,3,What are the advantages of using subroutines?,They are reusable meaning the same set of instructions can be executed using a single line which makes programs shorter and easier to understand. You can test subroutines separately making them easier to debug. Subroutines can be written and tested independent of one and other which means many programmers can work on the same program at once. Since the code is reusable; they can be changed in a single location.
+618,2,2,1,3,What is a parameter?,Is a variable that is declared when a subroutine is called. The calling of the subroutine must therefore provide an input value for the parameter assigned with.
+619,2,2,1,3,What is an argument?,An argument is a value that is passed into a function when it is called. This value is to be assigned to its corresponding parameter.
+620,2,2,1,3,What is meant by passing an argument by value?,The parameter will hold a copy of the data that has been passed through. This parameter will therefore have a local scope. When the value of the parameter is changed within the subroutine; the value of the variable that was passed will not change.
+621,2,2,1,3,What is meant by passing an argument by reference?,The parameter will hold a pointer that contains the memory address of the original variable. Therefore when the parameter is changed; the value of the original variable also changes.
+622,2,2,1,3,What is an IDE?,Integrated development environment. They provide a wide range of tools to help a programmer write and debug code.
+623,2,2,1,3,Name the features that IDEs may include.,Text editor; Autocomplete; Automatic formatting; Keyword highlighting; Automatic line numbering; Syntax checking; Runtime Environment
+624,2,2,1,3,Explain the Autocomplete feature in IDEs.,When a programmer types; the IDE will try to predict what they will type next. For example automatically closing brackets and speech marks and providing a list of possible variables or commands to write next.
+625,2,2,1,3,Explain the Auto formatting features in IDEs.,Some languages require code to be indented and it also helps with readability. IDEs can automatically indent code when necessary. 
+626,2,2,1,3,Explain the Keyword Highlighting feature in IDEs.,IDEs automatically colour code words based on what they represent. Variables; commands; functions; parameters and data types can be given different colours. This makes code more readable.
+627,2,2,1,3,Explain the Automatic Line Numbering feature in IDEs.,IDEs display the line number of each line next to the line itself. This allows users to locate the line in which a syntax error has taken place by finding the line number referenced in the error message.
+628,2,2,1,3,Explain Automatic Syntax checking.,When writing code; the IDE will highlight and underline syntax errors without the user having to run the program. This speeds up the programming as errors can be identified instantly.
+629,2,2,1,3,What is a class definition?,A blueprint that says how an object should behave by defining the methods and declaring the attributes it will have.
+630,2,2,1,3,What is encapsulation?,The process of bundling together the attributes and methods into a single unit. In addition; restricting access to the attributes so that they can only be accessed by an objects methods. This protects the integrity of an object by ensuring that nothing external can interfere with the objects data.
+631,2,2,1,3,How can the access of an objects methods and attributes be set?,Using the three access modifiers. Private; public and protected.
+632,2,2,1,3,What is data hiding?,The process of restricting access of an objects internal state to maintain the integrity of an objects data and ensuring nothing external interferes.
+633,2,2,2,3,What features make a problem solvable by computational methods?,The problem is clearly defined. The problem needs to be computable (solvable in a reasonable amount of time). Data requirements need to be known. Determine approaches to the problem.
+634,2,2,2,3,What is backtracking?,A method that involves looking at multiple possible solutions. Uses recursion to move through each state until it reaches the final state which is either an accepted state or a rejected state. If a rejected state is reached then it can backtrack to previous states by popping the functions of the call stack. All states are explored until an accepted state is found.
+635,2,2,2,3,What is data mining?,The process of extracting valuable information from large data sets. This can be achieved using neural networks to find relationships between seemingly unrelated data. 
+636,2,2,2,3,What are heuristics?,Heuristics are methods of solving a problem that may not always find the most optimal approach but will provide a good approach.
+637,2,2,2,3,What is performance modelling?,The activity of creating a representation of a process to better understand it and predict how it will behave under various conditions. This allows it to be improved.
+638,2,2,2,3,How can performance modelling be implemented?,Creating a set of success criteria and test scenarios to measure the performance of a system. Creating a simulation of real life circumstances to test whether a system can handle a certain type or volume of data.
+639,2,2,2,3,What is stress testing?,Testing a system beyond its usual circumstances to find its break point.
+640,2,2,2,3,What is software pipelining?,When a task is divided into a series of subtasks; where each subtask leads onto the next.
+641,2,2,2,3,What is visualisation to solve a problem?,Turning a component of a problem into a diagram; image graph of some sort. This allows someone to be able to more clearly see how the problem could be solved.
+642,2,2,2,3,What is problem decomposition?,Breaking a complex task down into smaller subproblems that can be solved individually.
+643,2,2,2,3,What is divide and conquer?,A method for designing algorithms by repeatedly dividing the problem until the base case is reached which is very easy to solve.
+644,2,3,1,3,What is a stack?,An abstract data type that holds a list of items. Stacks are static and stored contiguously. There is a pointer that points to the top of the stack.
+645,2,3,1,3,What are the 5 stack functions?,push; pop; peek; is_empty: is_full
+646,2,3,1,3,What is a queue?,An abstract data type that holds a list of items. Queues are statics and stored contiguously. There are two pointers(a rear and a front). Data is dequeued from the front pointer and enqueued at the rear pointer.
+647,2,3,1,3,What are the 4 queue functions?,enqueue; dequeue; is_empty(); is_full()
+648,2,3,1,3,What is a circular queue?,A circular queue reuses the empty slots once the rear pointer reaches the end. In other words; it wraps back around.
+649,2,3,1,3,What are stacks used for?,To check if the brackets in a program are balanced. Converting postfix to infix notation.
+650,2,3,1,3,What are queues used for?,To store print queues or to store processes in a first come first served algorithm.
+651,2,3,1,3,What is a tree?,A connected; undirected graph with no cycles.
+652,2,3,1,3,What is a rooted tree?,A tree with a designated root node.
+653,2,3,1,3,What is a binary tree?,A rooted tree where every node has at most two child nodes.
+654,2,3,1,3,What is a binary search tree?,A binary tree where the nodes are ordered. If the tree is flattened; it will be in order.
+655,2,3,1,3,What is an expression tree?,In an expression tree; the leaf nodes contain operands and the other nodes contain operators. These trees represent algebraic or boolean expression.
+656,2,3,1,3,Where can trees be used?,Binary trees are used in compilers to build syntax trees. Binary trees are used within routers to store routing tables. Binary trees can be used to make an expression for the processing of a calculation.
+657,2,3,1,3,What property does an efficient binary search tree have?,Being balanced. This is when leaf nodes on the same tree are of similar distance away from the root node.
+658,2,3,1,3,How to add to a binary tree?,Check if there is free memory for a new node. Create a new node. If the binary tree is empty then make the new node the root node. Go down the binary tree until a leaf node is reached.
+659,2,3,1,3,How to remove from a binary tree when the node to be deleted has 2 children?,Find the smallest (left most) value in the right subtree. Move it to the position occupied by the node that must be deleted. This is called the Hibbard deletion algorithm. You could also just flag the node to be deleted but this would be less efficient.
+660,2,3,1,3,What is pre-order traversal?,A depth-first traversal method. (output; left; right). This can be used to make a copy of a tree or return prefix expressions in polish notation. This can be used for a programming language to evaluate syntax. 
+661,2,3,1,3,What is in-order traversal?,A depth-first search method. (left; output; right). This can be used to sort the tree into a list that is in order. 
+662,2,3,1,3,What is post-order traversal?,A depth-first search method. (left; output; right). This can be used to output postfix expressions which can be used to evaluate mathematical expressions without the need for brackets. Used in the ALU.
+663,2,3,1,3,What is breadth-first traversal?,When all parent nodes are traversed before visiting the child nodes.
+664,2,3,1,3,What is depth-first traversal?,When the tree is traversed all the way down to the leaves before exploring other branches.
