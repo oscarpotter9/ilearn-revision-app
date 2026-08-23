@@ -1,13 +1,13 @@
 # iLearn
 
-iLearn is a computer science revision app built with Pygame, tailored to the **OCR A-Level Computer Science** specification. It brings together three interactive revision tools in one app: flashcards, a Little Man Computer (LMC) simulator, and a hand-drawn logic gate marker powered by a neural network built from scratch.
+iLearn is a computer science revision app built with Pygame, tailored to the **OCR A-Level Computer Science** specification. It combines three interactive revision tools together: flashcards, a Little Man Computer (LMC) simulator, and a hand-drawn logic gate marker powered by a neural network built from scratch.
 
 ## Features
 
-- **Main Menu** — simple hub with three options: Flashcards, LMC, and Logic Gates.
+- **Main Menu** — 3 page buttons and 1 exit button.
 - **Flashcards**
   - Prewritten flashcards covering OCR A-Level CS topics
-  - Rank flashcards as you revise to track how well you know them
+  - Rank flashcards which changes their frequency
   - Filter/select by topic
 - **LMC (Little Man Computer)**
   - Simulates the LMC architecture
@@ -24,8 +24,6 @@ iLearn is a computer science revision app built with Pygame, tailored to the **O
 - Pillow (PIL)
 - keyboard
 - pyperclip
-
-(`os` and `time` are part of the Python standard library and need no separate install.)
 
 Install the dependencies with:
 
@@ -46,12 +44,3 @@ python main.py
    - **Flashcards** — browse prewritten cards, select topics, and rank each card based on how confident you are.
    - **LMC** — write and run your own Little Man Computer programs in the built-in text editor.
    - **Logic Gates** — draw the logic gate you're asked for; the app marks your drawing using a NumPy neural network.
-
-## Notes
-
-- Designed specifically around the OCR A-Level Computer Science specification.
-- The logic gate marking model is trained/implemented from scratch (no external ML libraries).
-
-## License
-
-_Add a license here if you'd like others to know how they can use/share this project (e.g. MIT)._
